@@ -1,0 +1,1612 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAKE NEWS INVESTIGATOR</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: sans-serif;
+  background: #34334f;
+  color: white;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+  background: #292941;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px #17172b;
+}
+
+h1, h2, h3 { color: #f5d98b; }
+h1 { text-align: center; font-size: 27px; }
+.subtitle { text-align: center; color: #ddd; }
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  background: #e5c878;
+  color: #292941;
+  margin: 5px 0;
+}
+
+button:hover { opacity: .85; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+
+.primary-button {
+  display: block;
+  width: 100%;
+  margin: 12px auto;
+}
+
+.secondary-button {
+  background: #565575;
+  color: white;
+}
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+#gameScreen > section { display: none; }
+#gameScreen > section.active { display: block; }
+
+.card {
+  background: #3b3a59;
+  border: 1px solid #65627f;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 12px 0;
+}
+
+.small { font-size: 12px; color: #d1d0df; }
+.gold { color: #f5d98b; }
+
+.title-screen {
+  text-align: center;
+  padding: 35px 15px;
+}
+
+.title-logo {
+  font-size: 55px;
+  margin: 20px 0;
+}
+
+.start-button { width: 80%; }
+.howto-button { width: 60%; }
+
+.status {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  background: #3b3a59;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 18px;
+  gap: 10px;
+}
+
+.phone {
+  max-width: 430px;
+  margin: 15px auto;
+  background: #f4f5f9;
+  color: #25283a;
+  border: 7px solid #171725;
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.phone-top {
+  background: #e4e6ed;
+  padding: 9px 15px;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.sns-header {
+  padding: 15px;
+  text-align: center;
+  font-weight: bold;
+  border-bottom: 1px solid #ddd;
+}
+
+.post { padding: 15px; }
+
+.post-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  background: #7774a0;
+  color: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.post-content { margin-top: 20px; }
+.post-content h3 { color: #25283a; }
+
+.post-actions {
+  border-top: 1px solid #ddd;
+  padding: 12px 0;
+  margin-top: 20px;
+  color: #555;
+}
+
+.phone-bottom {
+  height: 12px;
+  background: #e4e6ed;
+}
+
+.menu-button {
+  width: 100%;
+  padding: 20px;
+  text-align: left;
+  background: #3b3a59;
+  border: 1px solid #77738f;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.menu-icon { font-size: 28px; }
+
+.menu-description {
+  display: block;
+  font-size: 12px;
+  color: #d1d0df;
+  font-weight: normal;
+  margin-top: 5px;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.media-button {
+  min-height: 105px;
+  background: #3b3a59;
+  color: white;
+  border: 1px solid #77738f;
+}
+
+.media-button span {
+  display: block;
+  font-size: 27px;
+  margin-bottom: 7px;
+}
+
+.info-item {
+  background: #41405e;
+  border: 1px solid #77738f;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+
+.info-item button { width: 100%; }
+
+.info-detail {
+  background: #e9edf5;
+  color: #25283a;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+
+.info-detail h3 { color: #34334f; }
+
+.saved-evidence {
+  background: #3d594f;
+  border: 1px solid #6ba78b;
+  border-radius: 10px;
+  padding: 13px;
+  margin: 10px 0;
+}
+
+.reason-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #3b3a59;
+  border: 1px solid #77738f;
+  border-radius: 9px;
+  padding: 12px;
+  margin: 8px 0;
+}
+
+.reason-option input { margin-top: 4px; }
+
+select, textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-size: 15px;
+  margin: 7px 0;
+}
+
+textarea { min-height: 80px; }
+
+.progress {
+  height: 8px;
+  background: #55536c;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-inner {
+  height: 100%;
+  background: #e5c878;
+  width: 0%;
+}
+
+.result {
+  text-align: center;
+  padding: 25px;
+}
+
+/* ===== 情報媒体専用デザイン ===== */
+
+.media-page {
+  padding: 15px;
+  border-radius: 12px;
+  min-height: 300px;
+  color: #25283a;
+}
+
+.media-page .media-heading {
+  margin: -15px -15px 15px;
+  padding: 16px;
+}
+
+.media-page .media-heading h2 {
+  margin: 8px 0;
+}
+
+.media-page .media-subtitle {
+  font-size: 12px;
+  opacity: .8;
+}
+
+.media-page .info-item {
+  margin: 12px 0;
+  padding: 15px;
+}
+
+.media-page .info-item h3 {
+  margin-top: 0;
+}
+
+/* 新聞・ニュース */
+
+.theme-news {
+  background: #eee6d3;
+  color: #30291f;
+  border: 2px solid #b9a987;
+  font-family: Georgia, "Yu Mincho", serif;
+}
+
+.theme-news .media-heading {
+  background: #ded2b8;
+  border-bottom: 3px double #675b45;
+  text-align: center;
+}
+
+.theme-news .media-heading h2 {
+  color: #30291f;
+}
+
+.theme-news .media-masthead {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.theme-news .info-item {
+  background: #f8f3e8;
+  border: 1px solid #c9bea8;
+  border-radius: 2px;
+}
+
+.theme-news .info-item h3 {
+  color: #30291f;
+}
+
+.theme-news .info-item .small {
+  color: #766b58;
+}
+
+.theme-news .info-item button {
+  background: #554a39;
+  color: white;
+}
+
+/* SNS */
+
+.theme-sns {
+  background: #e9edf3;
+  border: 2px solid #aab5c5;
+  font-family: sans-serif;
+}
+
+.theme-sns .media-heading {
+  background: #ffffff;
+  border-bottom: 1px solid #d5dce5;
+}
+
+.theme-sns .media-heading h2 {
+  color: #27354b;
+}
+
+.theme-sns .info-item {
+  background: #ffffff;
+  border: 1px solid #d9dfe8;
+  border-radius: 13px;
+  box-shadow: 0 2px 5px #0000000c;
+}
+
+.theme-sns .info-item h3 {
+  color: #26364e;
+}
+
+.theme-sns .info-item .small {
+  color: #778397;
+}
+
+.theme-sns .info-item button {
+  background: #426da8;
+  color: white;
+}
+
+/* 公式サイト */
+
+.theme-official {
+  background: #ffffff;
+  border: 2px solid #b8c9dc;
+  font-family: sans-serif;
+}
+
+.theme-official .media-heading {
+  background: #174c83;
+  color: white;
+}
+
+.theme-official .media-heading h2 {
+  color: white;
+}
+
+.theme-official .media-masthead {
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.theme-official .info-item {
+  background: #f5f8fc;
+  border: 1px solid #cbd8e6;
+  border-left: 5px solid #27659e;
+  border-radius: 4px;
+}
+
+.theme-official .info-item h3 {
+  color: #174c83;
+}
+
+.theme-official .info-item .small {
+  color: #63758a;
+}
+
+.theme-official .info-item button {
+  background: #174c83;
+  color: white;
+}
+
+/* 検索結果 */
+
+.theme-search {
+  background: #ffffff;
+  border: 2px solid #d5dce5;
+  font-family: Arial, sans-serif;
+}
+
+.theme-search .media-heading {
+  background: #f4f6f9;
+  border-bottom: 1px solid #dce1e8;
+}
+
+.theme-search .media-heading h2 {
+  color: #343b46;
+}
+
+.theme-search .search-fakebar {
+  background: white;
+  border: 1px solid #cbd3df;
+  border-radius: 25px;
+  padding: 10px 14px;
+  color: #526174;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.theme-search .info-item {
+  background: white;
+  border: none;
+  border-bottom: 1px solid #e0e5ec;
+  border-radius: 0;
+}
+
+.theme-search .info-item h3 {
+  color: #2859a5;
+}
+
+.theme-search .info-item .small {
+  color: #38805b;
+}
+
+.theme-search .info-item button {
+  background: #e8edf5;
+  color: #2859a5;
+}
+
+/* 詳細画面 */
+
+.detail-page {
+  padding: 15px;
+  border-radius: 12px;
+  min-height: 250px;
+  color: #25283a;
+}
+
+.detail-page .info-detail {
+  margin-top: 0;
+  line-height: 1.8;
+}
+
+.detail-page .detail-source {
+  border-top: 1px solid #aaa;
+  padding-top: 10px;
+  font-size: 13px;
+}
+
+.detail-page.theme-news {
+  background: #eee6d3;
+}
+
+.detail-page.theme-news .info-detail {
+  background: #f8f3e8;
+  border: 1px solid #c9bea8;
+  border-radius: 2px;
+}
+
+.detail-page.theme-news h3 {
+  color: #30291f;
+}
+
+.detail-page.theme-sns {
+  background: #e9edf3;
+}
+
+.detail-page.theme-sns .info-detail {
+  background: white;
+  border: 1px solid #d9dfe8;
+  border-radius: 13px;
+}
+
+.detail-page.theme-sns h3 {
+  color: #26364e;
+}
+
+.detail-page.theme-official {
+  background: #f5f8fc;
+  border: 1px solid #cbd8e6;
+}
+
+.detail-page.theme-official .info-detail {
+  background: white;
+  border-left: 5px solid #27659e;
+}
+
+.detail-page.theme-official h3 {
+  color: #174c83;
+}
+
+.detail-page.theme-search {
+  background: #f4f6f9;
+}
+
+.detail-page.theme-search .info-detail {
+  background: white;
+  border: 1px solid #dce1e8;
+}
+
+.detail-page.theme-search h3 {
+  color: #2859a5;
+}
+
+@media(max-width:600px) {
+  body { padding: 8px; }
+  .container { padding: 15px; }
+  h1 { font-size: 21px; }
+  .media-grid { grid-template-columns: 1fr 1fr; }
+
+  .media-page {
+    padding: 10px;
+  }
+
+  .media-page .media-heading {
+    margin: -10px -10px 12px;
+    padding: 13px;
+  }
+
+  .media-masthead {
+    font-size: 19px;
+  }
+}
+
+/* Settings and trophy collection */
+.title-sub-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:80%;margin:12px auto}
+.title-sub-buttons button{width:100%;min-height:50px;margin:0}
+.settings-row{background:#3b3a59;border:1px solid #65627f;border-radius:10px;padding:15px;margin:12px 0}
+.settings-row select{margin-top:10px}
+.trophy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.trophy-card{background:#3b3a59;border:1px solid #65627f;border-radius:12px;padding:14px;text-align:center}
+.trophy-image{width:100%;max-width:220px;height:160px;object-fit:contain;display:block;margin:0 auto 8px}
+.trophy-notice .trophy-image{max-width:260px;height:190px;margin:12px auto}
+.trophy-placeholder{height:125px;display:grid;place-items:center;font-size:64px}
+.trophy-card.locked{opacity:.58}
+.trophy-card h3{margin:8px 0}
+.trophy-card p{font-size:13px;line-height:1.6}
+.trophy-count{text-align:center;color:#f5d98b;font-weight:bold;margin:15px 0}
+.trophy-notice{border:1px solid #e5c878;background:#49445a;border-radius:12px;padding:18px;text-align:center;margin:15px 0}
+@media(max-width:600px){.title-sub-buttons{width:100%}.trophy-grid{grid-template-columns:1fr}}
+
+
+/* ===== 調査本部の背景画像 =====
+   images/headquarters.png を置くと背景に表示されます。
+   画像がない場合は、元の紺色背景で表示されます。 */
+.headquarters-screen {
+  min-height: 560px;
+  padding: 22px;
+  border-radius: 14px;
+  background-color: #18264b;
+  background-image:
+    linear-gradient(rgba(8, 15, 39, .22), rgba(8, 15, 39, .50)),
+    url("images/headquarters.png");
+  background-size: cover;
+  background-position: center;
+  border: 1px solid #5a78a8;
+}
+.headquarters-screen > h2,
+.headquarters-screen > p {
+  text-shadow: 0 2px 5px #000;
+}
+.headquarters-screen .headquarters-status {
+  max-width: 440px;
+  margin: 250px auto 12px;
+  background: rgba(20, 28, 58, .88);
+  border: 1px solid #7194c7;
+  backdrop-filter: blur(3px);
+}
+.headquarters-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+.headquarters-actions .menu-button {
+  min-height: 100px;
+  background: rgba(35, 47, 82, .94);
+  border: 1px solid #8aa8d4;
+  box-shadow: 0 3px 12px #071027aa;
+}
+.headquarters-actions .judgment-menu-button {
+  border-color: #dc7777;
+  background: rgba(105, 39, 55, .94);
+}
+@media(max-width:600px) {
+  .headquarters-screen { padding: 12px; min-height: 530px; }
+  .headquarters-actions { gap: 8px; }
+  .headquarters-actions .menu-button {
+    padding: 12px 9px;
+    min-height: 94px;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .headquarters-screen .headquarters-status {
+    margin-top: 235px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- タイトル画面 -->
+<section id="titleScreen" class="screen active title-screen">
+  <div class="title-logo" aria-label="虫眼鏡">🔍</div>
+  <h1>FAKE NEWS<br>INVESTIGATOR</h1>
+  <p class="subtitle">情報を見極め、真実を探し出せ。</p>
+  <button class="primary-button start-button" onclick="startGame()">GAME START</button>
+  <div class="title-sub-buttons">
+    <button class="primary-button secondary-button" onclick="showScreen('howtoScreen')">📖 操作方法</button>
+    <button class="primary-button secondary-button" onclick="showScreen('settingsScreen')">⚙️ 設定</button>
+  </div>
+  <button class="primary-button secondary-button" onclick="showTrophies()">🏆 トロフィー</button>
+</section>
+
+<!-- 操作方法 -->
+<section id="howtoScreen" class="screen">
+  <h2>📖 操作方法</h2>
+  <div class="card">
+    1. SNSに投稿された情報を確認します。<br><br>
+    2. 調査メニューから情報媒体を選びます。<br><br>
+    3. 記事や投稿を読み、証拠として保存します。<br><br>
+    4. 異なる2種類以上の媒体を調査します。<br><br>
+    5. 判断理由を選び、証拠を提示して真偽を判定します。<br><br>6. 判断に役立つ証拠を選ぶと加点され、関係の薄い証拠を選ぶと減点されます。理由と証拠の内容が一致しているかも評価されます。
+  </div>
+  <button class="primary-button" onclick="showScreen('titleScreen')">タイトルに戻る</button>
+</section>
+
+<!-- 設定画面 -->
+<section id="settingsScreen" class="screen">
+  <h2>⚙️ 設定</h2>
+  <div class="settings-row">
+    <strong>表示言語 / Language</strong>
+    <select id="languageSelect" onchange="setLanguage(this.value)">
+      <option value="ja">日本語</option>
+      <option value="en">English</option>
+    </select>
+    <p id="languageMessage" class="small">言語設定を保存できます。ゲーム内の事件資料・説明文は現在日本語です。</p>
+  </div>
+  <button class="primary-button secondary-button" onclick="showScreen('titleScreen')">タイトルに戻る</button>
+</section>
+
+<!-- トロフィーコレクション -->
+<section id="trophyScreen" class="screen">
+  <h2>🏆 TROPHY COLLECTION</h2>
+  <p class="subtitle">各事件を正しく判定すると、その事件に対応したイラストをコレクションできます。</p>
+  <p id="trophyCount" class="trophy-count">獲得数：0 / 3</p>
+  <div id="trophyGrid" class="trophy-grid"></div>
+  <button class="primary-button secondary-button" onclick="showScreen('titleScreen')">タイトルに戻る</button>
+</section>
+
+<!-- ゲーム本体 -->
+<section id="gameScreen" class="screen">
+
+  <div class="status">
+    <span>事件 <b id="caseNumber">1</b> / <span id="caseTotal">3</span></span>
+    <span>スコア <b id="score">0</b></span>
+  </div>
+
+  <!-- SNS投稿 -->
+  <section id="postScreen" class="active">
+    <h2>📱 調査対象の投稿</h2>
+    <div class="phone">
+      <div class="phone-top">
+        <span>9:41</span><span>●●● Wi-Fi</span>
+      </div>
+      <div class="sns-header">Social News</div>
+      <div class="post">
+        <div class="post-user">
+          <div class="avatar">N</div>
+          <div>
+            <strong id="poster"></strong><br>
+            <small>ニュース投稿</small>
+          </div>
+        </div>
+        <div class="post-content">
+          <p class="small">話題の投稿</p>
+          <h3 id="newsTitle"></h3>
+          <p id="newsText"></p>
+        </div>
+        <div class="post-actions">♡ いいね　　コメント　　共有</div>
+      </div>
+      <div class="phone-bottom"></div>
+    </div>
+    <button class="primary-button" onclick="showMenu()">🔎 調査メニューへ進む</button>
+  </section>
+
+  <!-- 調査メニュー -->
+  <section id="menuScreen" class="headquarters-screen">
+    <h2>調査本部</h2>
+    <p class="small">次に行う行動を選択してください。</p>
+
+    <div class="headquarters-actions">
+      <button class="menu-button" onclick="showMediaScreen()">
+        <span class="menu-icon">🔎</span>
+        <span>情報を調査する
+          <span class="menu-description">新聞・SNS・公式サイトなどから情報を探す</span>
+        </span>
+      </button>
+
+      <button class="menu-button judgment-menu-button" onclick="showJudgment()">
+        <span class="menu-icon">📋</span>
+        <span>証拠を提示して最終判定
+          <span class="menu-description">集めた情報をもとに真偽を判断する</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="card headquarters-status">
+      <h3>📁 調査資料</h3>
+      <p>保存した証拠：<b id="evidenceCount">0</b> 件</p>
+      <p>調査した媒体：<b id="mediaCount">0</b> 種類</p>
+    </div>
+
+    <button class="primary-button secondary-button" onclick="showSubScreen('postScreen')">SNS投稿に戻る</button>
+  </section>
+
+  <!-- 情報媒体選択 -->
+  <section id="mediaScreen">
+    <h2>🔎 調査する情報媒体</h2>
+    <p>どの媒体から情報を集めますか？</p>
+
+    <div class="media-grid">
+      <button class="media-button" onclick="showInformation('news')"><span>📰</span>新聞・ニュース</button>
+      <button class="media-button" onclick="showInformation('sns')"><span>📱</span>SNSの他の投稿</button>
+      <button class="media-button" onclick="showInformation('official')"><span>🏛️</span>公式サイト</button>
+      <button class="media-button" onclick="showInformation('search')"><span>🔍</span>検索結果</button>
+    </div>
+
+    <button class="primary-button secondary-button" onclick="showMenu()">調査メニューに戻る</button>
+  </section>
+
+  <!-- 情報一覧 -->
+  <section id="informationScreen">
+    <div id="mediaPage" class="media-page">
+      <div class="media-heading">
+        <div id="mediaMasthead" class="media-masthead"></div>
+        <h2 id="mediaTitle"></h2>
+        <div id="mediaSubtitle" class="media-subtitle">調査資料・情報一覧</div>
+        <div id="searchFakebar" class="search-fakebar" style="display:none;">
+          🔍 検索キーワード
+        </div>
+      </div>
+
+      <p class="small" style="color:inherit;">
+        確認したい情報を選んでください。
+      </p>
+
+      <div id="informationList"></div>
+    </div>
+
+    <button class="primary-button secondary-button" onclick="showMediaScreen()">媒体選択に戻る</button>
+    <button class="primary-button secondary-button" onclick="showMenu()">調査メニューに戻る</button>
+  </section>
+
+  <!-- 情報詳細 -->
+  <section id="detailScreen">
+    <h2>📄 情報の詳細</h2>
+
+    <div id="detailPage" class="detail-page">
+      <div id="detailContent" class="info-detail"></div>
+    </div>
+
+    <button id="saveButton" class="primary-button" onclick="saveEvidence()">📌 証拠として保存</button>
+    <button class="primary-button secondary-button" onclick="backToInformation()">一覧に戻る</button>
+  </section>
+
+  <!-- 最終判定 -->
+  <section id="judgmentScreen">
+    <h2>📋 最終判定</h2>
+
+    <div class="card">
+      <h3>調査状況</h3>
+      <p>調査媒体：<b id="judgmentMediaCount">0</b> / 2種類以上</p>
+      <p>保存した証拠：<b id="judgmentEvidenceCount">0</b> 件</p>
+      <div class="progress"><div class="progress-inner" id="progressBar"></div></div>
+      <p id="requirementMessage" class="small"></p>
+    </div>
+
+    <div id="judgmentForm" style="display:none">
+      <h3>① ニュースの真偽を判断</h3>
+      <select id="answer" onchange="handleAnswerChange()">
+        <option value="">選択してください</option>
+        <option value="true">本当だと思う</option>
+        <option value="false">嘘だと思う</option>
+      </select>
+
+      <div id="falseReasonSection" style="display:none">
+        <h3>② 嘘だと判断した理由を選択（複数選択可）</h3>
+        <p class="small">ニュースが嘘だと考えた理由を選んでください。</p>
+        <div id="reasonList"></div>
+      </div>
+
+      <h3 id="citationHeading">② 判断の根拠となる証拠を選択</h3>
+      <p class="small" id="citationDescription">自分の判断を裏付ける証拠を選んでください。</p>
+      <div id="citationList"></div>
+
+      <h3 id="generatedHeading">③ 判断内容の確認</h3>
+      <div class="card" id="generatedReason">真偽を選択し、根拠となる証拠を選ぶと文章が表示されます。</div>
+
+      <button class="primary-button" onclick="submitJudgment()">最終回答を提出する</button>
+    </div>
+
+    <button class="primary-button secondary-button" onclick="showMenu()">調査メニューに戻る</button>
+  </section>
+
+  <!-- 判定結果 -->
+  <section id="feedbackScreen">
+    <div class="result">
+      <h2 id="feedbackTitle"></h2>
+      <p id="feedbackText"></p>
+      <div id="trophyNotice" class="trophy-notice" style="display:none;"></div>
+      <div class="card">
+        <h3>解説</h3>
+        <p id="explanation"></p>
+      </div>
+      <button class="primary-button" onclick="nextCase()">次の事件へ</button>
+    </div>
+  </section>
+
+</section>
+
+<!-- 最終結果 -->
+<section id="finalScreen" class="screen result">
+  <h1>🎉 GAME CLEAR</h1>
+  <h2>調査終了</h2>
+  <p>最終スコア</p>
+  <h1 id="finalScore"></h1>
+  <p id="finalMessage"></p>
+  <button class="primary-button secondary-button" onclick="showTrophies()">🏆 トロフィーコレクション</button>
+  <button class="primary-button" onclick="location.reload()">もう一度プレイ</button>
+</section>
+
+</div>
+
+<script>
+// ===== 問題データ =====
+/*
+  新しい問題を追加するときは、下の { ... } 形式の問題をコピーし、
+  cases 配列の最後（ ]; の直前）に貼り付けてください。
+  問題と問題の間にはカンマ , が必要です。
+  各問題には title / text / poster / answer / explanation / information を用意します。
+  information には news / sns / official / search の4種類を用意してください。
+  正解は answer: true（本当）または answer: false（嘘）です。
+*/
+const cases = [
+{
+  title: "市内の学校が一斉休校になる？",
+  text: "市内のすべての学校で、明日から休校になることが決定したそうです。みんなにも知らせてください！",
+  poster: "ニュース速報アカウント",
+  answer: false,
+  explanation: "公式サイトでは一斉休校の決定はないと発表されています。SNSの投稿だけで判断せず、公式情報を確認することが大切です。",
+  information: {
+    news: [
+      {
+        title: "学校の休校について報道",
+        content: "一部の学校で臨時休校を検討しているという情報があるが、市内全校の休校は確認されていない。",
+        source: "地域ニュース編集部",
+        date: "12月10日",
+        note: "報道機関の記事です。全校休校とは述べていません。"
+      },
+      {
+        title: "教育委員会への取材記事",
+        content: "教育委員会は、現時点で市内全校の休校を決定していないと説明した。",
+        source: "地域新聞",
+        date: "12月10日",
+        note: "関係機関への取材内容です。"
+      }
+    ],
+    sns: [
+      {
+        title: "現地の人からの投稿",
+        content: "近所の学校は通常通り授業を行う予定だと聞きました。",
+        source: "一般ユーザー",
+        date: "12月10日",
+        note: "個人の投稿なので、追加の確認が必要です。"
+      },
+      {
+        title: "話題を拡散する投稿",
+        content: "全校休校は確定らしい！早くみんなに知らせよう！",
+        source: "匿名アカウント",
+        date: "12月10日",
+        note: "根拠や情報源が示されていません。"
+      }
+    ],
+    official: [
+      {
+        title: "市教育委員会のお知らせ",
+        content: "現時点で、市内の学校を一斉に休校とする決定はありません。",
+        source: "市教育委員会",
+        date: "12月10日",
+        note: "公的機関の公式発表です。"
+      },
+      {
+        title: "学校運営に関する案内",
+        content: "各学校の授業予定は、学校ごとの案内を確認してください。",
+        source: "市教育委員会",
+        date: "12月10日",
+        note: "学校ごとに状況が異なる可能性があります。"
+      }
+    ],
+    search: [
+      {
+        title: "休校に関する検索結果",
+        content: "市内の一部地域で休校を検討しているという情報が見つかりました。",
+        source: "検索結果の要約",
+        date: "12月10日",
+        note: "検索結果の要約だけでなく、元の資料を確認しましょう。"
+      }
+    ]
+  }
+},
+{
+  title: "有名な飲み物が販売中止？",
+  text: "人気の飲み物が全国で販売中止になったらしい！今すぐ買わないとなくなるかも！",
+  poster: "トレンド情報局",
+  answer: false,
+  explanation: "一部店舗の品切れと全国的な販売中止は異なります。公式発表や販売元の情報を確認しましょう。",
+  information: {
+    news: [
+      {
+        title: "一部店舗で品薄",
+        content: "人気商品の一部店舗で品薄が続いている。",
+        source: "経済ニュース",
+        date: "12月12日",
+        note: "品薄と販売中止は異なります。"
+      }
+    ],
+    sns: [
+      {
+        title: "購入者の投稿",
+        content: "近所の店では売り切れていました。",
+        source: "一般ユーザー",
+        date: "12月12日",
+        note: "一店舗の状況です。"
+      }
+    ],
+    official: [
+      {
+        title: "メーカーからのお知らせ",
+        content: "現在、全国的な販売中止の予定はありません。",
+        source: "製造メーカー",
+        date: "12月12日",
+        note: "メーカーの公式発表です。"
+      }
+    ],
+    search: [
+      {
+        title: "販売状況の検索結果",
+        content: "一部店舗で在庫が少なくなっているという情報があります。",
+        source: "検索結果",
+        date: "12月12日",
+        note: "地域や店舗によって状況が異なります。"
+      }
+    ]
+  }
+},
+{
+  title: "新しい制度が来月から始まる？",
+  text: "来月から全国民に新しい料金が請求される制度が始まるという情報が広がっています。",
+  poster: "生活情報まとめ",
+  answer: false,
+  explanation: "制度の開始時期や対象者は、正式な発表資料を確認する必要があります。出典のない投稿をそのまま信じないようにしましょう。",
+  information: {
+    news: [
+      {
+        title: "新制度に関する報道",
+        content: "新しい制度について検討が行われているが、開始時期は決まっていない。",
+        source: "ニュース編集部",
+        date: "12月14日",
+        note: "検討段階であることが示されています。"
+      }
+    ],
+    sns: [
+      {
+        title: "制度開始を伝える投稿",
+        content: "来月から必ず料金が発生するらしい。",
+        source: "匿名ユーザー",
+        date: "12月14日",
+        note: "具体的な出典がありません。"
+      }
+    ],
+    official: [
+      {
+        title: "関係省庁の発表",
+        content: "制度の実施時期および対象については、現時点で決定していません。",
+        source: "関係省庁",
+        date: "12月14日",
+        note: "公式発表を確認することが重要です。"
+      }
+    ],
+    search: [
+      {
+        title: "制度に関する検索結果",
+        content: "制度の内容を紹介する記事が複数見つかりましたが、開始時期の情報は確認できませんでした。",
+        source: "検索結果",
+        date: "12月14日",
+        note: "記事の公開日と根拠を確認しましょう。"
+      }
+    ]
+  }
+}
+];
+
+const reasons = [
+  {id:"contradiction", name:"情報の矛盾", description:"他の情報媒体と内容が食い違っている。"},
+  {id:"lack", name:"根拠不足", description:"主張を裏付ける根拠が確認できない。"},
+  {id:"author", name:"発信者の不明確さ", description:"発信者や情報源が明らかでない。"},
+  {id:"old", name:"情報の古さ", description:"過去の情報が現在の情報として扱われている。"},
+  {id:"expression", name:"不適切な表現", description:"不安をあおるなど、誤解を招く表現がある。"},
+  {id:"misquote", name:"誤解・誤引用", description:"元の資料と紹介内容が異なっている。"}
+];
+
+// ===== 証拠の採点ルール =====
+/*
+  relevant: 真偽判断に役立つ証拠かどうか
+  reasonTags: その証拠が裏付ける判断理由
+  新しい情報を追加するときは、ここにも評価を追加してください。
+  評価がない情報は「関係の薄い証拠」として扱われます。
+*/
+const evidenceAssessments = {
+  "0|news|学校の休校について報道": {relevant:false, reasonTags:[]},
+  "0|news|教育委員会への取材記事": {relevant:true, reasonTags:["contradiction"]},
+  "0|sns|現地の人からの投稿": {relevant:false, reasonTags:[]},
+  "0|sns|話題を拡散する投稿": {relevant:true, reasonTags:["lack","author"]},
+  "0|official|市教育委員会のお知らせ": {relevant:true, reasonTags:["contradiction"]},
+  "0|official|学校運営に関する案内": {relevant:false, reasonTags:[]},
+  "0|search|休校に関する検索結果": {relevant:false, reasonTags:[]},
+
+  "1|news|一部店舗で品薄": {relevant:true, reasonTags:["contradiction"]},
+  "1|sns|購入者の投稿": {relevant:false, reasonTags:[]},
+  "1|official|メーカーからのお知らせ": {relevant:true, reasonTags:["contradiction"]},
+  "1|search|販売状況の検索結果": {relevant:false, reasonTags:[]},
+
+  "2|news|新制度に関する報道": {relevant:true, reasonTags:["contradiction"]},
+  "2|sns|制度開始を伝える投稿": {relevant:true, reasonTags:["lack","author"]},
+  "2|official|関係省庁の発表": {relevant:true, reasonTags:["contradiction"]},
+  "2|search|制度に関する検索結果": {relevant:false, reasonTags:[]}
+};
+
+function getEvidenceAssessment(caseIndex, media, info) {
+  return evidenceAssessments[`${caseIndex}|${media}|${info.title}`] || {
+    relevant:false,
+    reasonTags:[]
+  };
+}
+
+const mediaNames = {
+  news:"新聞・ニュース",
+  sns:"SNSの他の投稿",
+  official:"公式サイト",
+  search:"検索結果"
+};
+
+// ===== トロフィー設定 =====
+/*
+  事件1のトロフィー画像は images/case1.png、
+  事件2は images/case2.png ... のように置いてください。
+  新しい事件を追加したら、必要に応じて下の配列にも同じ順番で
+  トロフィー情報を追加すると、名前・説明文・仮アイコンを変更できます。
+  設定を追加しなくても仮のトロフィーは自動で作られます。
+*/
+// 後から画像を同じフォルダに置くと表示されます。説明文も自由に変更できます。
+const trophyDefinitions = [
+  {id:"trophy1", image:"images/case1.png", title:"言葉による印象操作", description:"批判的な言葉で相手の印象を悪くし、評判を落とそうとする。", fallback:"🔍"},
+  {id:"trophy2", image:"images/case2.png", title:"感情への訴えかけ", description:"感情的な言葉で相手を操る。", fallback:"🔍"},
+  {id:"trophy3", image:"images/case3.png", title:"大衆の二極化", description:"言葉で大衆の二極化を促す。", fallback:"🔍"}
+];
+const TROPHY_STORAGE_KEY = "fakeNewsInvestigatorTrophies";
+const LANGUAGE_STORAGE_KEY = "fakeNewsInvestigatorLanguage";
+let currentLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY) || "ja";
+
+function getEarnedTrophies() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(TROPHY_STORAGE_KEY) || "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch (error) { return []; }
+}
+function getTrophyDefinition(caseIndex) {
+  // trophyDefinitions に設定がない追加事件には仮のトロフィー情報を自動生成します。
+  return trophyDefinitions[caseIndex] || {
+    id: `trophy${caseIndex + 1}`,
+    image: `images/case${caseIndex + 1}.png`,
+    title: `調査員トロフィー ${caseIndex + 1}`,
+    description: `事件${caseIndex + 1}の真偽を正しく判定した証。`,
+    fallback: "🏆"
+  };
+}
+function awardTrophy(caseIndex) {
+  const trophy = getTrophyDefinition(caseIndex);
+  if (!trophy) return false;
+  const earned = getEarnedTrophies();
+  if (earned.includes(trophy.id)) return false;
+  earned.push(trophy.id);
+  localStorage.setItem(TROPHY_STORAGE_KEY, JSON.stringify(earned));
+  return true;
+}
+function showTrophies() {
+  renderTrophies();
+  showScreen("trophyScreen");
+}
+function renderTrophies() {
+  const earned = getEarnedTrophies();
+  const grid = document.getElementById("trophyGrid");
+  if (!grid) return;
+  const earnedCount = cases.filter((_, index) =>
+    earned.includes(getTrophyDefinition(index).id)
+  ).length;
+  document.getElementById("trophyCount").textContent = `獲得数：${earnedCount} / ${cases.length}`;
+  grid.innerHTML = "";
+  cases.forEach((gameCase, index) => {
+    const trophy = getTrophyDefinition(index);
+    const unlocked = earned.includes(trophy.id);
+    const card = document.createElement("div");
+    card.className = "trophy-card" + (unlocked ? "" : " locked");
+    const visual = unlocked
+      ? `<img class="trophy-image" src="${escapeHTML(trophy.image)}" alt="${escapeHTML(trophy.title)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="trophy-placeholder" style="display:none">${trophy.fallback}</div>`
+      : `<div class="trophy-placeholder">🔒</div>`;
+    card.innerHTML = `${visual}<h3>${index+1}. ${escapeHTML(trophy.title)}</h3><p>${unlocked ? escapeHTML(trophy.description) : "この事件を正しく判定すると獲得できます。"}</p><b>${unlocked ? "獲得済み" : "未獲得"}</b>`;
+    grid.appendChild(card);
+  });
+}
+function setLanguage(language) {
+  currentLanguage = language === "en" ? "en" : "ja";
+  localStorage.setItem(LANGUAGE_STORAGE_KEY, currentLanguage);
+  const select = document.getElementById("languageSelect");
+  if (select) select.value = currentLanguage;
+  const message = document.getElementById("languageMessage");
+  if (message) message.textContent = currentLanguage === "en"
+    ? "English selected. Game case texts and explanations are currently in Japanese."
+    : "言語設定を保存できます。ゲーム内の事件資料・説明文は現在日本語です。";
+}
+
+let currentCase = 0;
+let score = 0;
+let currentMedia = "";
+let currentInfo = null;
+let evidence = [];
+let researchedMedia = new Set();
+let selectedInfoIndex = 0;
+let answered = false;
+
+document.addEventListener("DOMContentLoaded", () => {
+  const select = document.getElementById("languageSelect");
+  if (select) select.value = currentLanguage;
+  setLanguage(currentLanguage);
+  renderTrophies();
+});
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function startGame() {
+  currentCase = 0;
+  score = 0;
+  renderTrophies();
+  showCase();
+  showScreen("gameScreen");
+  showSubScreen("postScreen");
+}
+
+function showSubScreen(id) {
+  document.querySelectorAll("#gameScreen > section").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function showCase() {
+  const c = cases[currentCase];
+
+  evidence = [];
+  researchedMedia = new Set();
+  answered = false;
+  currentMedia = "";
+  currentInfo = null;
+
+  document.getElementById("caseNumber").textContent = currentCase + 1;
+  document.getElementById("caseTotal").textContent = cases.length;
+  document.getElementById("score").textContent = score;
+  document.getElementById("poster").textContent = c.poster;
+  document.getElementById("newsTitle").textContent = c.title;
+  document.getElementById("newsText").textContent = c.text;
+
+  document.getElementById("answer").value = "";
+  document.getElementById("judgmentForm").style.display = "none";
+
+  updateStatus();
+}
+
+function showMenu() {
+  updateStatus();
+  showSubScreen("menuScreen");
+}
+
+function showMediaScreen() {
+  showSubScreen("mediaScreen");
+}
+
+function showInformation(media) {
+  currentMedia = media;
+  researchedMedia.add(media);
+
+  const infos = cases[currentCase].information[media];
+
+  const mediaPage = document.getElementById("mediaPage");
+  const masthead = document.getElementById("mediaMasthead");
+  const subtitle = document.getElementById("mediaSubtitle");
+  const searchBar = document.getElementById("searchFakebar");
+
+  mediaPage.className = "media-page theme-" + media;
+
+  const designs = {
+    news: {
+      masthead: "THE DAILY NEWS",
+      subtitle: "地域・社会ニュース"
+    },
+    sns: {
+      masthead: "📱 SOCIAL FEED",
+      subtitle: "みんなの投稿・話題の情報"
+    },
+    official: {
+      masthead: "OFFICIAL INFORMATION",
+      subtitle: "公式発表・お知らせ"
+    },
+    search: {
+      masthead: "🔍 SEARCH",
+      subtitle: "ウェブ上の情報を検索"
+    }
+  };
+
+  masthead.textContent = designs[media].masthead;
+  subtitle.textContent = designs[media].subtitle;
+
+  document.getElementById("mediaTitle").textContent =
+    mediaNames[media];
+
+  searchBar.style.display =
+    media === "search" ? "block" : "none";
+
+  const list = document.getElementById("informationList");
+  list.innerHTML = "";
+
+  infos.forEach((info, index) => {
+    const div = document.createElement("div");
+    div.className = "info-item";
+
+    div.innerHTML = `
+      <h3>${escapeHTML(info.title)}</h3>
+      <p class="small">
+        ${escapeHTML(info.source)} / ${escapeHTML(info.date)}
+      </p>
+      <button onclick="openInformation(${index})">
+        詳しく確認する →
+      </button>
+    `;
+
+    list.appendChild(div);
+  });
+
+  updateStatus();
+  showSubScreen("informationScreen");
+}
+
+function openInformation(index) {
+  selectedInfoIndex = index;
+  currentInfo = cases[currentCase].information[currentMedia][index];
+
+  const alreadySaved = evidence.some(
+    e => e.media === currentMedia && e.index === index
+  );
+
+  document.getElementById("detailPage").className =
+    "detail-page theme-" + currentMedia;
+
+  document.getElementById("detailContent").innerHTML = `
+    <h3>${escapeHTML(currentInfo.title)}</h3>
+
+    <p>${escapeHTML(currentInfo.content)}</p>
+
+    <div class="detail-source">
+      <p><b>情報源：</b>${escapeHTML(currentInfo.source)}</p>
+      <p><b>日付：</b>${escapeHTML(currentInfo.date)}</p>
+      <p><b>補足：</b>${escapeHTML(currentInfo.note)}</p>
+    </div>
+  `;
+
+  document.getElementById("saveButton").disabled = alreadySaved;
+
+  document.getElementById("saveButton").textContent =
+    alreadySaved ? "保存済み" : "📌 証拠として保存";
+
+  showSubScreen("detailScreen");
+}
+
+function saveEvidence() {
+  if (!currentInfo) return;
+
+  if (evidence.some(e => e.media === currentMedia && e.index === selectedInfoIndex)) return;
+
+  evidence.push({
+    media:currentMedia,
+    index:selectedInfoIndex,
+    title:currentInfo.title,
+    content:currentInfo.content,
+    source:currentInfo.source,
+    date:currentInfo.date,
+    relevant:getEvidenceAssessment(currentCase, currentMedia, currentInfo).relevant,
+    reasonTags:getEvidenceAssessment(currentCase, currentMedia, currentInfo).reasonTags
+  });
+
+  updateStatus();
+  alert("証拠を調査資料に保存しました！");
+  backToInformation();
+}
+
+function backToInformation() {
+  showInformation(currentMedia);
+}
+
+function updateStatus() {
+  document.getElementById("evidenceCount").textContent = evidence.length;
+  document.getElementById("mediaCount").textContent = researchedMedia.size;
+  document.getElementById("judgmentEvidenceCount").textContent = evidence.length;
+  document.getElementById("judgmentMediaCount").textContent = researchedMedia.size;
+
+  const progress = Math.min(100, researchedMedia.size / 2 * 100);
+  document.getElementById("progressBar").style.width = progress + "%";
+}
+
+function showJudgment() {
+  updateStatus();
+
+  const ready = researchedMedia.size >= 2 && evidence.length >= 2;
+  const message = document.getElementById("requirementMessage");
+  const form = document.getElementById("judgmentForm");
+
+  if (!ready) {
+    message.textContent = "最終判定には、異なる2種類以上の媒体の調査と、2件以上の証拠保存が必要です。";
+    form.style.display = "none";
+    showSubScreen("judgmentScreen");
+    return;
+  }
+
+  message.textContent = "調査条件を満たしました。最終判定に進めます。";
+  form.style.display = "block";
+
+  createReasonOptions();
+  createCitationOptions();
+  handleAnswerChange();
+
+  showSubScreen("judgmentScreen");
+}
+
+function createReasonOptions() {
+  const list = document.getElementById("reasonList");
+  list.innerHTML = "";
+
+  reasons.forEach(reason => {
+    const label = document.createElement("label");
+    label.className = "reason-option";
+
+    label.innerHTML = `
+      <input type="checkbox" value="${reason.id}" onchange="updateGeneratedReason()">
+      <span>
+        <b>${escapeHTML(reason.name)}</b><br>
+        <span class="small">${escapeHTML(reason.description)}</span>
+      </span>
+    `;
+
+    list.appendChild(label);
+  });
+}
+
+function createCitationOptions() {
+  const list = document.getElementById("citationList");
+  list.innerHTML = "";
+
+  evidence.forEach((e, index) => {
+    const label = document.createElement("label");
+    label.className = "reason-option";
+
+    label.innerHTML = `
+      <input type="checkbox" value="${index}" onchange="updateGeneratedReason()">
+      <span>
+        <b>${escapeHTML(mediaNames[e.media])}：${escapeHTML(e.title)}</b><br>
+        <span class="small">${escapeHTML(e.content)}</span><br>
+        <span class="small">出典：${escapeHTML(e.source)}</span>
+      </span>
+    `;
+
+    list.appendChild(label);
+  });
+}
+
+function handleAnswerChange() {
+  const answer = document.getElementById("answer").value;
+  const reasonSection = document.getElementById("falseReasonSection");
+  const citationHeading = document.getElementById("citationHeading");
+  const citationDescription = document.getElementById("citationDescription");
+  const generatedHeading = document.getElementById("generatedHeading");
+
+  const isFalse = answer === "false";
+  reasonSection.style.display = isFalse ? "block" : "none";
+  citationHeading.textContent = isFalse
+    ? "③ 判断の根拠となる証拠を選択"
+    : "② 判断の根拠となる証拠を選択";
+  citationDescription.textContent = isFalse
+    ? "選んだ判断理由を裏付ける証拠を選んでください。"
+    : "ニュースが本当だと判断した根拠となる証拠を選んでください。";
+  generatedHeading.textContent = isFalse
+    ? "④ 判断内容の確認"
+    : "③ 判断内容の確認";
+
+  // 真実と判断した場合、非表示になった偽の理由の選択は解除します。
+  if (!isFalse) {
+    document.querySelectorAll("#reasonList input:checked").forEach(input => {
+      input.checked = false;
+    });
+  }
+  updateGeneratedReason();
+}
+
+function updateGeneratedReason() {
+  const answer = document.getElementById("answer").value;
+  const selectedReasons = [...document.querySelectorAll("#reasonList input:checked")];
+  const selectedEvidence = [...document.querySelectorAll("#citationList input:checked")];
+
+  const reasonNames = selectedReasons.map(input => {
+    const r = reasons.find(x => x.id === input.value);
+    return r ? r.name : "";
+  });
+
+  const evidenceTexts = selectedEvidence.map(input => {
+    const e = evidence[Number(input.value)];
+    return e ? `「${e.content}」（${e.source}）` : "";
+  });
+
+  let text = "";
+  if (!answer) {
+    text = "まずニュースの真偽を選択してください。";
+  } else if (answer === "false") {
+    if (reasonNames.length) {
+      text += "今回のニュースは嘘だと考えました。理由は、" + reasonNames.join("、") + "です。";
+    } else {
+      text = "嘘だと判断した理由を選択してください。";
+    }
+  } else {
+    text = "今回のニュースは本当だと考えました。";
+  }
+
+  if (answer && evidenceTexts.length) {
+    text += "判断の根拠として、" + evidenceTexts.join("。") + "という情報を確認しました。";
+  } else if (answer) {
+    text += "判断を裏付ける証拠を選択してください。";
+  }
+
+  document.getElementById("generatedReason").textContent = text;
+}
+
+function submitJudgment() {
+  const answer = document.getElementById("answer").value;
+  const selectedReasons = [...document.querySelectorAll("#reasonList input:checked")];
+  const selectedEvidence = [...document.querySelectorAll("#citationList input:checked")];
+
+  if (!answer) { alert("真偽を選択してください。"); return; }
+  if (answer === "false" && selectedReasons.length === 0) {
+    alert("嘘だと判断した理由を1つ以上選択してください。"); return;
+  }
+  if (selectedEvidence.length === 0) {
+    alert("根拠となる証拠を選択してください。"); return;
+  }
+
+  const c = cases[currentCase];
+  const correct = (answer === "true") === c.answer;
+  const chosenEvidence = selectedEvidence
+    .map(input => evidence[Number(input.value)]).filter(Boolean);
+  const relevantEvidence = chosenEvidence.filter(item => item.relevant);
+  const irrelevantEvidence = chosenEvidence.filter(item => !item.relevant);
+  const selectedReasonIds = selectedReasons.map(input => input.value);
+
+  const matchedReasonIds = [...new Set(
+    relevantEvidence.flatMap(item => item.reasonTags || [])
+      .filter(reasonId => selectedReasonIds.includes(reasonId))
+  )];
+  const reasonMatched = answer === "true" || matchedReasonIds.length > 0;
+  const evidenceQualityPassed = relevantEvidence.length > 0 && reasonMatched;
+
+  // 真偽30点、媒体10点、有効証拠は1件5点（最大10点）、
+  // 理由と証拠の一致10点。関係の薄い証拠は1件につき5点減点。
+  let earned = 0;
+  if (correct) earned += 30;
+  if (researchedMedia.size >= 2) earned += 10;
+  earned += Math.min(relevantEvidence.length, 2) * 5;
+  if (answer === "false" && reasonMatched) earned += 10;
+  earned -= irrelevantEvidence.length * 5;
+  earned = Math.max(0, earned);
+
+  const trophyEligible = correct && evidenceQualityPassed;
+  const newlyAwarded = trophyEligible ? awardTrophy(currentCase) : false;
+
+  score += earned;
+  document.getElementById("score").textContent = score;
+  document.getElementById("feedbackTitle").textContent =
+    correct && evidenceQualityPassed ? "🎉 正解！根拠も確認できました" :
+    correct ? "△ 真偽は正解ですが、証拠の選び方に課題があります" : "❌ 不正解";
+
+  let qualityMessage = `有効な証拠：${relevantEvidence.length}件／関係の薄い証拠：${irrelevantEvidence.length}件。`;
+  if (answer === "false") {
+    qualityMessage += reasonMatched
+      ? "選んだ判断理由と証拠が結びついています。"
+      : "選んだ判断理由を裏付ける証拠が選ばれていません。";
+  }
+  if (!relevantEvidence.length) {
+    qualityMessage += " 真偽判断に役立つ証拠を少なくとも1件選ぶ必要があります。";
+  }
+
+  document.getElementById("feedbackText").textContent =
+    `${earned}点獲得しました。今回のニュースは${c.answer ? "本当" : "嘘"}です。${qualityMessage}`;
+  document.getElementById("explanation").textContent = c.explanation;
+
+  const trophyNotice = document.getElementById("trophyNotice");
+  if (trophyEligible && newlyAwarded) {
+    const trophy = getTrophyDefinition(currentCase);
+    trophyNotice.style.display = "block";
+    trophyNotice.innerHTML = `<h3>🎉 コレクションに追加しました！</h3><img class="trophy-image" src="${escapeHTML(trophy.image)}" alt="${escapeHTML(trophy.title)}"><b>${escapeHTML(trophy.title)}</b><p>${escapeHTML(trophy.description)}</p><button class="secondary-button" onclick="showTrophies()">コレクションを見る</button>`;
+  } else if (trophyEligible) {
+    trophyNotice.style.display = "block";
+    trophyNotice.innerHTML = "<b>🏆 この事件のトロフィーは獲得済みです。</b>";
+  } else if (correct) {
+    trophyNotice.style.display = "block";
+    trophyNotice.innerHTML = "<b>トロフィー獲得には、真偽の正解に加えて、判断を裏付ける証拠を選ぶ必要があります。</b>";
+  } else {
+    trophyNotice.style.display = "none";
+    trophyNotice.innerHTML = "";
+  }
+  showSubScreen("feedbackScreen");
+}
+function nextCase() {
+  currentCase++;
+
+  if (currentCase >= cases.length) {
+    document.getElementById("finalScore").textContent = score + "点";
+    document.getElementById("finalMessage").textContent =
+      score >= cases.length * 50 ? "優秀な調査員です！" : "これからも情報を慎重に確認しましょう。";
+
+    showScreen("finalScreen");
+    return;
+  }
+
+  showCase();
+  showSubScreen("postScreen");
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+</script>
+</body>
+</html>
